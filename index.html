@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Fardos - Ropa Americana</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f4f4f4; }
+        .contenedor { background: white; padding: 20px; border-radius: 8px; max-width: 400px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 8px; margin: 10px 0; }
+        button { width: 100%; padding: 10px; background: #28a745; color: white; border: none; cursor: pointer; }
+        .resultado { margin-top: 20px; padding: 10px; background: #e9ecef; border-left: 5px solid #28a745; }
+    </style>
+</head>
+<body>
+<div class="contenedor"
+<h2> Venta de Fardos</h2>
+<label>Cantidad de fardos Mixtos:</label>
+<input type="number" id="cantidad" placeholder="Ej: 5">
+
+<button onclick="calcular()">Calcular Total</button>
+
+<div id="Pantalla" class="resultado" style="display:none;">
+    <p id="resCompra"></p>
+    <p id="resImpuesto"></p>
+    <p id="resTotal" style="font-weight:bold;"></p>
+    </div>
+</div>
+
+<script>
+    function calcular() {
+        // Constantes
+        const PRECIO_FARDO = 100.0;
+        const TASA_IMPUESTO = 0.085;
+
+        // Entrada
+        let cantidad = document.getElementById('cantidad').value;
+
+        if(cantidad > 0) {
+            // Procesos (Cálculos)
+            let compra = cantidad * PRECIO_FARDO;
+            let impuesto = compra * TASA_IMPUESTO;
+            let Total = compra + impuesto;
+
+            // Salida de resultados al HTML
+            document.getElementById('pantalla').style.display = 'block';
+            document.getElementById('resCompra').innerText = "Subtotal: $" + compra.toFixed(2);
+            document.getElementById('resImpuesto').innerText = "Impuesto (8.5%): $" + impuesto.toFixed(2);
+            document.getElementById('resTotal').innerText = "Total a Pagar: $" + total.toFixed(2);
+        } else {
+            alert("Por favor, ingrese una cantidad válida.");
+            }
+    }  
+</script>
+
+</body>
+</html>
+
+
+
